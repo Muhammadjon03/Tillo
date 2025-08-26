@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qurilish Materiallari - Xarajat Tizimi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light-mode">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <i class="fas fa-hard-hat loading-icon"></i>
+            <div class="loading-text">Tizim yuklanmoqda...</div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-industry"></i>
+                <h1>Qurilish Materiallari</h1>
+                <p>Xarajat Boshqaruv Tizimi</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Foydalanuvchi nomi</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Foydalanuvchi nomini kiriting">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Parol</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Parolni kiriting">
+                        <button type="button" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="login-btn" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Kirish
+                </button>
+                <div class="login-links">
+                    <a href="#" onclick="forgotPassword()">Parolni unutdingizmi?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="logo">
+                        <i class="fas fa-industry"></i>
+                        <span>Qurilish Tizimi</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="globalSearch" placeholder="Qidirish..." onkeyup="globalSearch()">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="notifications">
+                        <button class="notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-count">3</span>
+                        </button>
+                    </div>
+                    <div class="user-menu">
+                        <button class="user-btn" onclick="toggleUserMenu()">
+                            <img src="https://images.pexels.com/photos/1040880/pexels-photo-1040880.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="User">
+                            <span>Foydalanuvchi</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown">
+                            <a href="#" onclick="showProfile()"><i class="fas fa-user"></i> Profil</a>
+                            <a href="#" onclick="showSettings()"><i class="fas fa-cog"></i> Sozlamalar</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Chiqish</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" onclick="showDashboard()">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Bosh sahifa</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showExpenses()">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Ma'lumot qo'shish</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showReports()">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Hisobotlar</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showAnalytics()">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analitika</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showCompanies()">
+                    <i class="fas fa-building"></i>
+                    <span>Kompaniyalar</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showProducts()">
+                    <i class="fas fa-boxes"></i>
+                    <span>Mahsulotlar</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showExport()">
+                    <i class="fas fa-download"></i>
+                    <span>Eksport</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboardSection" class="section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Bosh sahifa</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="openAddModal()">
+                            <i class="fas fa-plus"></i>
+                            Yangi mahsulot qo'shish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-title">Bugungi xarajat</div>
+                            <div class="stat-value" id="todayExpense">0 so'm</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+12%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-title">Bu hafta</div>
+                            <div class="stat-value" id="weekExpense">0 so'm</div>
+                            <div class="stat-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>-5%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-title">Bu oy</div>
+                            <div class="stat-value" id="monthExpense">0 so'm</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+8%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-title">Jami xarajat</div>
+                            <div class="stat-value" id="totalExpense">0 so'm</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+15%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Tezkor harakatlar</h3>
+                    <div class="quick-actions-grid">
+                        <button class="quick-action" onclick="addCommonProduct('Sement')">
+                            <i class="fas fa-cube"></i>
+                            <span>Sement qo'shish</span>
+                        </button>
+                        <button class="quick-action" onclick="addCommonProduct('G\'isht')">
+                            <i class="fas fa-th-large"></i>
+                            <span>G'isht qo'shish</span>
+                        </button>
+                        <button class="quick-action" onclick="addCommonProduct('Temir')">
+                            <i class="fas fa-industry"></i>
+                            <span>Temir qo'shish</span>
+                        </button>
+                        <button class="quick-action" onclick="showReports()">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Hisobotlar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <div class="card-header">
+                        <h3><i class="fas fa-history"></i> So'nggi xaridlar</h3>
+                        <a href="#" onclick="showExpenses()">Barchasini ko'rish</a>
+                    </div>
+                    <div class="transactions-list" id="recentTransactionsList">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <h3>Oylik xarajatlar</h3>
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Kompaniyalar bo'yicha</h3>
+                        <canvas id="companiesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Expense Section -->
+            <div id="expensesSection" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Ma'lumot qo'shish</h2>
+                </div>
+
+                <div class="add-expense-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Kompaniya nomi</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-building"></i>
+                                <input type="text" id="companyName" list="companies" placeholder="Kompaniya nomini kiriting">
+                                <datalist id="companies"></datalist>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mahsulot nomi</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-boxes"></i>
+                                <input type="text" id="productName" list="products" placeholder="Mahsulot nomini kiriting">
+                                <datalist id="products"></datalist>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Miqdor</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-balance-scale"></i>
+                                <input type="number" id="quantity" placeholder="Miqdorni kiriting">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Narx (so'm)</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <input type="number" id="amount" placeholder="Summani kiriting">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sana</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="purchaseDate">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Kategoriya</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-tags"></i>
+                                <select id="category">
+                                    <option value="">Kategoriya tanlang</option>
+                                    <option value="Sement">Sement</option>
+                                    <option value="G'isht">G'isht</option>
+                                    <option value="Temir">Temir</option>
+                                    <option value="Taxta">Taxta</option>
+                                    <option value="Bo'yoq">Bo'yoq</option>
+                                    <option value="Boshqa">Boshqa</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Izoh (ixtiyoriy)</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-comment"></i>
+                            <textarea id="notes" placeholder="Qo'shimcha izoh..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" onclick="clearForm()">
+                            <i class="fas fa-times"></i>
+                            Tozalash
+                        </button>
+                        <button class="btn btn-primary" onclick="saveExpense()">
+                            <i class="fas fa-save"></i>
+                            Saqlash
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Expense List -->
+                <div class="expense-list">
+                    <div class="card-header">
+                        <h3><i class="fas fa-list"></i> Barcha xaridlar</h3>
+                        <div class="list-controls">
+                            <select id="sortBy" onchange="sortExpenses()">
+                                <option value="date">Sana bo'yicha</option>
+                                <option value="amount">Summa bo'yicha</option>
+                                <option value="company">Kompaniya bo'yicha</option>
+                            </select>
+                            <button class="btn btn-icon" onclick="toggleSortOrder()">
+                                <i class="fas fa-sort" id="sortIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="expense-items" id="expensesList">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reportsSection" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-alt"></i> Hisobotlar</h2>
+                </div>
+
+                <div class="reports-filters">
+                    <div class="filter-group">
+                        <label>Boshlanish sanasi</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>Tugash sanasi</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>Kompaniya</label>
+                        <select id="companyFilter">
+                            <option value="">Barchasi</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Kategoriya</label>
+                        <select id="categoryFilter">
+                            <option value="">Barchasi</option>
+                            <option value="Sement">Sement</option>
+                            <option value="G'isht">G'isht</option>
+                            <option value="Temir">Temir</option>
+                            <option value="Taxta">Taxta</option>
+                            <option value="Bo'yoq">Bo'yoq</option>
+                            <option value="Boshqa">Boshqa</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateReport()">
+                        <i class="fas fa-search"></i>
+                        Hisobot yaratish
+                    </button>
+                </div>
+
+                <div class="reports-results" id="reportsResults">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analyticsSection" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Analitika</h2>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Yillik tendensiya</h3>
+                        <canvas id="yearlyTrendChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Kategoriyalar bo'yicha</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Top kompaniyalar</h3>
+                        <canvas id="topCompaniesChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Haftalik xarajatlar</h3>
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Yangi mahsulot qo'shish</h3>
+                <button class="close-btn" onclick="closeAddModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-form-grid">
+                    <div class="form-group">
+                        <label>Kompaniya nomi</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-building"></i>
+                            <input type="text" id="modalCompanyName" list="modalCompanies" placeholder="Kompaniya nomini kiriting">
+                            <datalist id="modalCompanies"></datalist>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mahsulot nomi</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-boxes"></i>
+                            <input type="text" id="modalProductName" list="modalProducts" placeholder="Mahsulot nomini kiriting">
+                            <datalist id="modalProducts"></datalist>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Miqdor</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-balance-scale"></i>
+                            <input type="number" id="modalQuantity" placeholder="Miqdorni kiriting">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Narx (so'm)</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <input type="number" id="modalAmount" placeholder="Summani kiriting">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Sana</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="modalPurchaseDate">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Izoh (ixtiyoriy)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-comment"></i>
+                        <textarea id="modalNotes" placeholder="Qo'shimcha izoh..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddModal()">
+                    <i class="fas fa-times"></i>
+                    Bekor qilish
+                </button>
+                <button class="btn btn-primary" onclick="saveModalExpense()">
+                    <i class="fas fa-save"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Tasdiqlash</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Ushbu amalni bajarishni tasdiqlaysizmi?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeConfirmModal()">
+                    Bekor qilish
+                </button>
+                <button class="btn btn-danger" id="confirmBtn">
+                    Tasdiqlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="toast success">
+        <i class="fas fa-check-circle"></i>
+        <span id="successMessage">Ma'lumot muvaffaqiyatli saqlandi!</span>
+        <button class="toast-close" onclick="closeToast('successToast')">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast error">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage">Xatolik yuz berdi!</span>
+        <button class="toast-close" onclick="closeToast('errorToast')">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
